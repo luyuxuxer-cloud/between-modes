@@ -1,0 +1,22 @@
+[
+  {
+    "id": "short-hd",
+    "en": "The Empty Chair",
+    "zh": "空椅",
+    "manifest": "media/downloads/short-hd/manifest.json",
+    "filename": "2026_11_25_LUYUXUAN_Project_Videos.mp4",
+    "size": 74948734,
+    "sha256": "5e64476dab9507091c913a867be35d3a570b28e2723e98b905912df2c040988f",
+    "mime": "video/mp4"
+  },
+  {
+    "id": "walkthrough-hd",
+    "en": "Exhibition walkthrough",
+    "zh": "展陈讲解",
+    "manifest": "media/downloads/walkthrough-hd/manifest.json",
+    "filename": "切换之间_展陈视频_1080p.mp4",
+    "size": 94302945,
+    "sha256": "04c93b9987a1ec3d2b10442fb9d767bc0237fc19c38558c34f95099399fd27ae",
+    "mime": "video/mp4"
+  }
+]
