@@ -1,0 +1,7 @@
+.git
+.vercel
+node_modules
+assets-cache
+dist
+.env*
+.DS_Store
