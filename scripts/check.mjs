@@ -13,6 +13,17 @@ const ids = [
 assert.deepEqual(archive.map(item => item.id), ids);
 assert.deepEqual([...html.matchAll(/class="archive-item" id="file-([^"]+)"/g)].map(match => match[1]), ids);
 assert.equal(films.length, 2);
+const walkthrough = films.find(film => film.id === 'walkthrough-hd');
+assert.equal(walkthrough.sha256, '695c45d7e75f6362613f464c407b512f7ad9a2b99cd0b31d9629567178d50b2e', 'Use the approved English-narrated exhibition master');
+const filmCard = [...html.matchAll(/<article>([\s\S]*?)<\/article>/g)]
+  .map(match => match[1]).find(card => card.includes(walkthrough.manifest));
+assert.ok(filmCard.includes('<time datetime="PT4M41S">04:41</time>'));
+const playlistPath = filmCard.match(/data-playlist="([^"]+)"/)[1];
+const playlist = await fs.readFile(path.join('dist', playlistPath), 'utf8');
+const seconds = [...playlist.matchAll(/^#EXTINF:([\d.]+),/gm)]
+  .reduce((total, match) => total + Number(match[1]), 0);
+assert.ok(Math.abs(seconds - 281.125) < 0.1, 'The streamed cut must match the 4:41 download');
+await fs.access(path.join('dist', filmCard.match(/data-fallback="([^"]+)"/)[1]));
 assert.ok(!html.includes('chatgpt.site'));
 assert.ok(html.includes('<div class="shell-qr">'));
 assert.ok(html.includes('href="https://between-modes-luyuxuan.vercel.app/"'));
