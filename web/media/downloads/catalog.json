@@ -5,14 +5,14 @@
     "zh": "完整设计汇报",
     "filename": "2026_11_30_LUYUXUAN_Web.pdf",
     "format": "PDF",
-    "size": 43092598,
-    "sha256": "8f18511b55143ab15d486c5827b31379a389b0649f4db13d27e9323d983790ce",
+    "size": 43089296,
+    "sha256": "ca55e1e8456fbce90ad9567635ed9e028c53a957117adca5d8e5bbcfe3ace8f7",
     "href": "media/downloads/presentation/manifest.json",
     "chunked": true,
     "group": "presentation",
     "note": [
-      "77 pages · Website edition",
-      "77 页 · 官网版"
+      "77 pages · A3 design handbook",
+      "77 页 · A3 毕业设计手册"
     ]
   },
   {
@@ -21,14 +21,14 @@
     "zh": "可编辑汇报文件",
     "filename": "2026_11_30_LUYUXUAN_Web.pptx",
     "format": "PPTX",
-    "size": 231040003,
-    "sha256": "f4e6b60caa9de6b22dc5aac214fbc5cf7b2b088999d2200a1a0df643f0b78154",
+    "size": 231041054,
+    "sha256": "58d660b25922d292c957d653e48a0a91c1b6296e44f7b7913be8c09b074b422d",
     "href": "files/presentation-editable/manifest.json",
     "chunked": true,
     "group": "presentation",
     "note": [
-      "77 editable slides · Website edition",
-      "77 页 · 官网可编辑版"
+      "77 editable slides · A3",
+      "77 页 · A3 可编辑版"
     ]
   },
   {
