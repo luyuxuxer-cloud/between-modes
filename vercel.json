@@ -1,1 +1,1 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","framework":null,"buildCommand":"node scripts/build.mjs","outputDirectory":"dist","installCommand":"node -e \"process.exit(0)\""}
+{"$schema":"https://openapi.vercel.sh/vercel.json","framework":null,"buildCommand":"node scripts/build.mjs && node scripts/check.mjs","outputDirectory":"dist","installCommand":"node -e \"process.exit(0)\""}

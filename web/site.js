@@ -107,7 +107,29 @@
       const page=hash.match(/^archive\/page\/(\d+)$/);
       if(page){slide=Math.max(0,Math.min(captions.length-1,Number(page[1])-1));renderSlide();}
       const file=hash.match(/^archive\/file\/([a-z0-9-]+)$/);
-      if(file){const target=document.getElementById('file-'+file[1]);if(target){requestAnimationFrame(()=>{target.scrollIntoView({block:'center'});target.focus({preventScroll:true});});return;}}
+      if (file) {
+        const requested = file[1];
+        const previousDrawings = ['floor-plans', 'zoning', 'ceiling-plans', 'area-dimensions', 'space-details', 'print-drawings'];
+        let current = requested;
+        if (previousDrawings.includes(requested)) current = 'drawing-set';
+        if (requested === 'building-dxf' || requested === 'plot-style') current = 'building-cad';
+        if (/^model-photo-[1-4]$/.test(requested)) current = 'sketchup-model';
+        if (requested === 'exhibition-board' || requested === 'exhibition-sketch') {
+          slide = 69;
+          renderSlide();
+          history.replaceState(null, '', '#archive/page/70');
+        } else {
+          const target = document.getElementById('file-' + current);
+          if (target) {
+            if (current !== requested) history.replaceState(null, '', '#archive/file/' + current);
+            requestAnimationFrame(() => {
+              target.scrollIntoView({block:'center'});
+              target.focus({preventScroll:true});
+            });
+            return;
+          }
+        }
+      }
     }
     if (active==='films') videos.forEach(initVideo); else videos.forEach(video=>video.pause());
     if (hash && !['home','content','main','project','films','archive','film'].includes(hash)) {
