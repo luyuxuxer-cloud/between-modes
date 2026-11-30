@@ -1,1 +1,12 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","framework":null,"buildCommand":"node scripts/build.mjs && node scripts/check.mjs","outputDirectory":"dist","installCommand":"node -e \"process.exit(0)\""}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node scripts/build.mjs && node scripts/check.mjs",
+  "outputDirectory": "dist",
+  "installCommand": "node -e \"process.exit(0)\"",
+  "redirects": [
+    { "source": "/media/exhibit-mobile.mp4", "destination": "/media/exhibit-en-20261129.mp4", "permanent": false },
+    { "source": "/media/exhibit-film-hd1080/:path*", "destination": "/media/exhibit-film-en-20261129/:path*", "permanent": false },
+    { "source": "/media/exhibit-film/:path*", "destination": "/media/exhibit-film-en-20261129/:path*", "permanent": false }
+  ]
+}
