@@ -8,10 +8,9 @@
 <link rel="canonical" href="https://between-modes-luyuxuan.vercel.app/">
 <link rel="icon" href="media/mark.svg" type="image/svg+xml">
 <link rel="preload" href="media/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=review-web-2"><link rel="stylesheet" href="project.css?v=review-web-2">
-<script defer src="vendor/hls.light.min.js"></script>
+<link rel="stylesheet" href="site.css?v=film-start-1"><link rel="stylesheet" href="project.css?v=review-web-2">
 <script defer src="project.js?v=review-web-2"></script>
-<script defer src="site.js?v=review-web-2"></script>
+<script defer src="site.js?v=film-start-1"></script>
 <script defer src="downloads.js?v=film-441"></script>
 </head>
 <body>
@@ -183,14 +182,20 @@
  <h1 data-en="Project films" data-zh="项目影片">Project films</h1>
  <div class="shell-films">
   <article>
-   <video controls playsinline preload="none" poster="media/film-poster-entrance-20261125.webp" data-playlist="media/film-hd-credit-20261125/index.m3u8" data-fallback="media/short-mobile.mp4" aria-label="The Empty Chair / 空椅"></video>
+   <div class="film-player">
+    <video playsinline preload="none" data-poster="media/film-poster-entrance-20261125.webp" data-playlist="media/film-hd-credit-20261125/index.m3u8" data-mp4="media/short-mobile.mp4" aria-label="The Empty Chair / 空椅"></video>
+    <button type="button" class="film-play"><span data-en="Play The Empty Chair" data-zh="播放《空椅》">Play The Empty Chair</span></button>
+   </div>
    <p class="video-error" role="status" hidden data-en="You can download the MP4 below to watch this film." data-zh="可下载下方 MP4 观看影片。">You can download the MP4 below to watch this film.</p>
    <div class="shell-film-line"><h2 data-en="The Empty Chair" data-zh="空椅">The Empty Chair</h2><time datetime="PT1M16S">01:16</time></div>
    <p class="shell-sub" data-en="Project short film" data-zh="项目短片">Project short film</p>
    <a class="shell-dl" href="media/downloads/short-hd/manifest.json" data-download-manifest="media/downloads/short-hd/manifest.json" download="Between Modes - The Empty Chair.mp4"><b data-en="Download film" data-zh="下载影片">Download film</b><small>MP4 · 1080p · 74.9 MB</small></a>
   </article>
   <article>
-   <video controls playsinline preload="none" poster="media/exhibit-poster.webp" data-playlist="media/exhibit-film-en-20261129/index.m3u8" data-fallback="media/exhibit-en-20261129.mp4" aria-label="Exhibition walkthrough / 展陈讲解"></video>
+   <div class="film-player">
+    <video playsinline preload="none" data-poster="media/exhibit-poster.webp" data-mp4="media/exhibit-en-20261129.mp4" data-mp4-first data-playlist="media/exhibit-film-en-20261129/index.m3u8" aria-label="Exhibition walkthrough / 展陈讲解"></video>
+    <button type="button" class="film-play"><span data-en="Play exhibition walkthrough" data-zh="播放展陈讲解">Play exhibition walkthrough</span></button>
+   </div>
    <p class="video-error" role="status" hidden data-en="You can download the MP4 below to watch this film." data-zh="可下载下方 MP4 观看影片。">You can download the MP4 below to watch this film.</p>
    <div class="shell-film-line"><h2 data-en="Exhibition walkthrough" data-zh="展陈讲解">Exhibition walkthrough</h2><time datetime="PT4M41S">04:41</time></div>
    <p class="shell-sub" data-en="English narration with Chinese and English subtitles, followed by The Empty Chair. Music by biosphere, “down by the brook”." data-zh="英文旁白，中英字幕，片尾接《空椅》。讲解配乐为 biosphere 的《down by the brook》。">English narration with Chinese and English subtitles, followed by The Empty Chair. Music by biosphere, “down by the brook”.</p>

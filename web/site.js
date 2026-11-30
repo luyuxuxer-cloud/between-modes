@@ -76,23 +76,95 @@
     try { localStorage.setItem('between-language', lang); } catch {}
     switchLanguage();
   });
-  function initVideo(video) {
-    if (video.dataset.started) return;
-    video.dataset.started = '1';
-    const error = video.parentElement.querySelector('.video-error');
-    function fallback() {
-      if (!video.dataset.recovered) {video.dataset.recovered='1';video.src=video.dataset.fallback;}
-      else error.hidden=false;
+  let hlsLibrary;
+  function loadHls() {
+    if (!hlsLibrary) {
+      hlsLibrary = new Promise(resolve => {
+        const script = document.createElement('script');
+        script.src = 'vendor/hls.light.min.js';
+        script.onload = () => resolve(window.Hls);
+        script.onerror = () => { script.remove(); hlsLibrary = null; resolve(null); };
+        document.head.append(script);
+      });
     }
-    if (video.canPlayType('application/vnd.apple.mpegurl')) video.src=video.dataset.playlist;
-    else if (window.Hls?.isSupported()) {
-      const player = new window.Hls({maxBufferLength:14,backBufferLength:20});
-      player.on(window.Hls.Events.MEDIA_ATTACHED,() => player.loadSource(video.dataset.playlist));
-      player.on(window.Hls.Events.ERROR,(_,data) => {if(data.fatal){player.destroy();fallback();}});
-      player.attachMedia(video);
-    } else fallback();
-    video.addEventListener('error', fallback);
-    video.addEventListener('playing', () => { error.hidden = true; for(const other of videos) if(other!==video) other.pause(); });
+    return hlsLibrary;
+  }
+
+  let stopFilm = null;
+  for (const video of videos) {
+    const button = video.parentElement.querySelector('.film-play');
+    const error = video.closest('article').querySelector('.video-error');
+    const sources = video.hasAttribute('data-mp4-first') ? ['mp4', 'playlist'] : ['playlist', 'mp4'];
+    let resumeAt = 0;
+
+    button.addEventListener('click', () => {
+      stopFilm?.();
+      let attempt;
+      let player;
+      let next = 0;
+
+      function releaseSource() {
+        if (video.readyState >= 1) resumeAt = video.ended ? 0 : video.currentTime;
+        attempt?.abort();
+        player?.destroy();
+        player = null;
+      }
+      function stop() {
+        releaseSource();
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        video.controls = false;
+        button.hidden = false;
+        stopFilm = null;
+      }
+      function startSource() {
+        const source = sources[next++];
+        if (!source) {
+          stop();
+          error.hidden = false;
+          button.focus({preventScroll:true});
+          return;
+        }
+        releaseSource();
+        attempt = new AbortController();
+        const {signal} = attempt;
+        const retry = () => { if (!signal.aborted) startSource(); };
+        const play = () => {
+          if (signal.aborted) return;
+          video.play().catch(reason => {
+            if (reason.name !== 'AbortError' && reason.name !== 'NotAllowedError') retry();
+          });
+        };
+        video.addEventListener('loadedmetadata', () => {
+          if (resumeAt > 0 && resumeAt < video.duration) video.currentTime = resumeAt;
+        }, {once:true, signal});
+        if (source === 'mp4' || video.canPlayType('application/vnd.apple.mpegurl')) {
+          video.addEventListener('error', () => { if (video.error) retry(); }, {once:true, signal});
+          video.src = video.dataset[source];
+          play();
+          return;
+        }
+        loadHls().then(Hls => {
+          if (signal.aborted) return;
+          if (!Hls?.isSupported()) { retry(); return; }
+          player = new Hls({maxBufferLength:14, backBufferLength:20});
+          player.on(Hls.Events.MEDIA_ATTACHED, () => {
+            if (!signal.aborted) player.loadSource(video.dataset.playlist);
+          });
+          player.on(Hls.Events.MANIFEST_PARSED, play);
+          player.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) retry(); });
+          player.attachMedia(video);
+        }).catch(retry);
+      }
+
+      stopFilm = stop;
+      error.hidden = true;
+      button.hidden = true;
+      video.controls = true;
+      video.focus({preventScroll:true});
+      startSource();
+    });
   }
   function route() {
     let hash=location.hash.slice(1);
@@ -103,6 +175,9 @@
       panels[i].hidden = !selected;
       tab.setAttribute('aria-selected',String(selected)); tab.tabIndex=selected?0:-1;
     });
+    if (active === 'films') {
+      for (const video of videos) if (!video.hasAttribute('poster')) video.poster = video.dataset.poster;
+    } else stopFilm?.();
     if (active==='archive') {
       const page=hash.match(/^archive\/page\/(\d+)$/);
       if(page){slide=Math.max(0,Math.min(captions.length-1,Number(page[1])-1));renderSlide();}
@@ -131,7 +206,6 @@
         }
       }
     }
-    if (active==='films') videos.forEach(initVideo); else videos.forEach(video=>video.pause());
     if (hash && !['home','content','main','project','films','archive','film'].includes(hash)) {
       const target=document.getElementById(hash);
       if(target && document.getElementById('project').contains(target)){target.scrollIntoView();return;}

@@ -13,6 +13,16 @@ const ids = [
 assert.deepEqual(archive.map(item => item.id), ids);
 assert.deepEqual([...html.matchAll(/class="archive-item" id="file-([^"]+)"/g)].map(match => match[1]), ids);
 assert.equal(films.length, 2);
+const filmVideos = [...html.matchAll(/<video\b([^>]*)><\/video>/g)].map(match => match[1]);
+assert.equal(filmVideos.length, 2);
+assert.equal((html.match(/class="film-play"/g) || []).length, 2);
+for (const attrs of filmVideos) {
+  assert.ok(attrs.includes('preload="none"') && !/\s(?:src|poster)=/.test(attrs), 'Wait for the viewer before loading film media');
+  for (const key of ['poster', 'mp4', 'playlist']) {
+    const asset = attrs.match(new RegExp('data-' + key + '="([^"]+)"'))[1];
+    await fs.access(path.join('dist', asset));
+  }
+}
 const walkthrough = films.find(film => film.id === 'walkthrough-hd');
 assert.equal(walkthrough.sha256, '695c45d7e75f6362613f464c407b512f7ad9a2b99cd0b31d9629567178d50b2e', 'Use the approved English-narrated exhibition master');
 const filmCard = [...html.matchAll(/<article>([\s\S]*?)<\/article>/g)]
@@ -23,7 +33,10 @@ const playlist = await fs.readFile(path.join('dist', playlistPath), 'utf8');
 const seconds = [...playlist.matchAll(/^#EXTINF:([\d.]+),/gm)]
   .reduce((total, match) => total + Number(match[1]), 0);
 assert.ok(Math.abs(seconds - 281.125) < 0.1, 'The streamed cut must match the 4:41 download');
-await fs.access(path.join('dist', filmCard.match(/data-fallback="([^"]+)"/)[1]));
+assert.ok(filmCard.includes('data-mp4-first'));
+const playbackMP4 = filmCard.match(/data-mp4="([^"]+)"/)[1];
+assert.equal(playbackMP4, 'media/exhibit-en-20261129.mp4');
+assert.equal((await fs.stat(path.join('dist', playbackMP4))).size, 31939230);
 assert.ok(!html.includes('chatgpt.site'));
 assert.ok(html.includes('<div class="shell-qr">'));
 assert.ok(html.includes('href="https://between-modes-luyuxuan.vercel.app/"'));
